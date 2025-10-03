@@ -1,0 +1,61 @@
+{
+    "name": "hagios2/laravel-shard-router",
+    "description": "A flexible and configurable database sharding package for Laravel with support for multiple routing strategies",
+    "keywords": [
+        "laravel",
+        "sharding",
+        "database",
+        "scaling",
+        "multi-tenant",
+        "shard-routing"
+    ],
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Emmanuel Oteng Wilson",
+            "email": "hagioswilson@gmail.com"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "illuminate/support": "^10.0|^11.0",
+        "illuminate/database": "^10.0|^11.0",
+        "illuminate/console": "^10.0|^11.0",
+        "illuminate/cache": "^10.0|^11.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^8.0|^9.0",
+        "phpunit/phpunit": "^10.0",
+        "phpstan/phpstan": "^1.10",
+        "laravel/pint": "^1.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Hagios\\LaravelShardRouter\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Hagios\\LaravelShardRouter\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Hagios\\LaravelShardRouter\\ShardRouterServiceProvider"
+            ],
+            "aliases": {
+                "ShardRouter": "Hagios\\LaravelShardRouter\\Facades\\ShardRouter"
+            }
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "test-coverage": "phpunit --coverage",
+        "format": "pint",
+        "analyse": "phpstan analyse"
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
